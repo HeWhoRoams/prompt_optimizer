@@ -16,6 +16,11 @@ A copy‑ready prompt optimizer that takes a “v0.9” user prompt, delivers a 
 - For structured outputs, specify a desired format (JSON/table/outline) or let the agent propose one under Output Format Fidelity.
 - If silence is preferred, set defaults like Success Metric and Cost vs Depth to “auto” to minimize follow‑ups.
 
+
+
+
+=![Would you like to know more?] (https://reactormag.com/wp-content/uploads/2017/02/StarshipTroopers-NewsReel.jpg)
+
 ## The Prompt DNA matrix (18 attributes)
 - Clarity: Unambiguous task and outcome language to avoid diffuse outputs.
 - Specificity: Concrete quantities, topics, and boundaries that focus the model’s effort.
