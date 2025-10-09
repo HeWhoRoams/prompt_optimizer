@@ -87,8 +87,3 @@ A copy‑ready prompt optimizer that takes a “v0.9” user prompt, delivers a 
 - Over‑constraining creativity may reduce novelty on ideation tasks; tune Creativity Control.
 - Safety and compliance require domain‑specific rules where applicable; defaults are conservative.
 
-## License and contributions
-- Add an open‑source license of choice and welcome issues/PRs for new attributes, schemas, and examples.
-
-## References used to inform this framework
-- General prompt engineering guides and frameworks emphasizing structure, reasoning, and constraints.
