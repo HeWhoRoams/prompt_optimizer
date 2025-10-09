@@ -18,8 +18,7 @@ A copy‑ready prompt optimizer that takes a “v0.9” user prompt, delivers a 
 
 
 
-
-=![Would you like to know more?] (https://reactormag.com/wp-content/uploads/2017/02/StarshipTroopers-NewsReel.jpg)
+![Would you like to know more?] (https://reactormag.com/wp-content/uploads/2017/02/StarshipTroopers-NewsReel.jpg)
 
 ## The Prompt DNA matrix (18 attributes)
 - Clarity: Unambiguous task and outcome language to avoid diffuse outputs.
