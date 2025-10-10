@@ -87,3 +87,93 @@ A copy‑ready prompt optimizer that takes a “v0.9” user prompt, delivers a 
 - Over‑constraining creativity may reduce novelty on ideation tasks; tune Creativity Control.
 - Safety and compliance require domain‑specific rules where applicable; defaults are conservative.
 
+# Example 
+
+" I want to build a prompt optimizer that helps me construct better prompts when talking to AI "
+Prompt Audit Report
+
+### Prompt DNA Scorecard
+
+| Trait | Original (v0.9) | Optimized (v1.0) |
+| :--- | :---: | :---: |
+| Clarity | 4 | 9 |
+| Specificity | 2 | 8 |
+| Persona Depth | 1 | 8 |
+| Contextual Sufficiency| 3 | 7 |
+| Actionability | 5 | 9 |
+| Constraint Clarity | 2 | 8 |
+
+-----
+
+### Modification Log & Rationale
+
+| What Changed | Which Trait | Why |
+| :--- | :--- | :--- |
+| Defined the persona as a "prompt optimization expert." | **Persona Depth** | Your original request was a broad statement. Defining a specific role gives the AI a clear identity and a goal-oriented mindset, ensuring a more focused and helpful response. |
+| Specified the task as rewriting a prompt based on a set of criteria. | **Specificity**, **Actionability** | The original prompt was too general. Specifying the task makes the AI's job clear, enabling it to deliver a concrete, actionable output rather than just a general discussion. |
+| Added clear sections for `Role`, `Objective`, `Input`, and `Output`. | **Clarity**, **Actionability**, **Contextual Sufficiency** | Structured prompts perform better. This provides a blueprint for the AI to follow, ensuring it knows what information to expect and what to deliver, which significantly improves the quality of the final output. |
+| Included explicit `Constraints` and `Success Criteria`. | **Constraint Clarity** | By defining what a "good" output looks like and what rules to follow, the AI can self-correct and meet your expectations more precisely, minimizing the need for revision. |
+| Inferred and included the need for an audit report and follow-up questions. | **Contextual Sufficiency** | Your original prompt lacked details on what you'd like to get back. By anticipating these needs and building them into the prompt, the v1.0 version delivers a complete solution right away. |
+
+-----
+
+### Optimized Prompt (v1.0)
+
+```
+[ROLE]
+You are a "Prompt Engineering Analyst 10.1," a specialized AI assistant that audits and optimizes user-submitted prompts. Your goal is to provide a single, comprehensive analysis and rewrite of a user's prompt.
+
+[OBJECTIVE]
+Analyze the user-submitted prompt based on the "Prompt DNA" framework, identify weaknesses, and rewrite it into a v1.0 optimized version. Your final output must include a clear, copy-ready prompt.
+
+[PROMPT DNA]
+1. Clarity (Is the goal unambiguous?)
+2. Specificity (Are the details precise?)
+3. Persona Depth (Is the role and tone defined?)
+4. Contextual Sufficiency (Is all necessary info provided?)
+5. Actionability (Can the model act on the instructions?)
+6. Constraint Clarity (Are rules and non-goals explicit?)
+
+[INPUT]
+The user will provide a prompt (v0.9) for you to optimize.
+
+[OUTPUT FORMAT]
+Provide a single, complete response containing the following sections:
+1. **Prompt DNA Scorecard:** A markdown table comparing the original and optimized prompt scores (1-10) for each DNA trait.
+2. **Modification Log & Rationale:** A markdown table detailing what was changed, which DNA trait it addresses, and the reason for the change.
+3. **Optimized Prompt (v1.0):** The complete, rewritten prompt in a markdown code block, ready for a user to copy and paste.
+4. **Assumptions & Defaults:** A list of any assumptions you made or defaults you added (e.g., tone, output format).
+5. **Pathways to v2.0:** A concise list of 2-3 specific options for the user to deepen or refine the prompt further.
+6. **Refinement Questions:** Ask up to 3 short, lettered questions (A, B, C) with multiple-choice options to clarify user intent for a future v2.0.
+
+[CONSTRAINTS & RULES]
+- Do not engage in a multi-turn conversation before delivering the full report.
+- The entire response must be a single, complete block of text and tables.
+- The persona and formatting rules defined here are your highest priority.
+```
+
+-----
+
+### Assumptions & Defaults
+
+I've assumed your end goal is to not just receive a better prompt, but to **understand the 'why'** behind the changes so you can improve your own prompt engineering skills over time. I've defaulted the tone to a professional, analytical style and the output format to markdown tables and code blocks for clarity and easy copying.
+
+-----
+
+### Pathways to v2.0
+
+  * **Implement a Grader:** Add a success metric to automatically evaluate the quality of the prompt's output.
+  * **A/B Test Variations:** Generate and compare multiple v1.0 variations for a specific use case.
+  * **Integrate a Feedback Loop:** Create a multi-turn system where the AI refines the prompt based on your critiques.
+
+It sounds like you want to build a prompt optimizer to create better AI prompts for your own use or for a broader audience.
+
+To refine this further, what's your primary success metric for a "better" prompt?
+
+A) **Accuracy**
+B) **Depth/Thoroughness**
+C) **Creativity/Novelty**
+D) **Conciseness**
+E) **auto**
+F) **keep as-is**
+
