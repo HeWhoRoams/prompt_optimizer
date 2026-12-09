@@ -1,0 +1,24 @@
+name: Validate prompt optimizer skill
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check generated files and package layouts
+        run: python scripts/build_skill_packages.py --check
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Check patch whitespace
+        run: git diff --check HEAD^ HEAD
