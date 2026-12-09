@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-optimizer",
+  "version": "0.1.0",
+  "description": "Turn rough prompts into clear, testable, copy-ready execution briefs.",
+  "author": {
+    "name": "HeWhoRoams"
+  },
+  "homepage": "https://github.com/HeWhoRoams/prompt_optimizer",
+  "repository": "https://github.com/HeWhoRoams/prompt_optimizer",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Prompt Optimizer",
+        "shortDescription": "Turn rough prompts into copy-ready execution briefs.",
+        "longDescription": "Diagnose a draft prompt, preserve its intent, and produce a proportionate, copy-ready optimized prompt. Compact mode is available for straightforward requests; full diagnostic mode is reserved for complex or explicitly requested analysis.",
+        "developerName": "HeWhoRoams",
+        "category": "Productivity",
+        "defaultPrompt": [
+          "Optimize this prompt: [paste your draft]"
+        ]
+      }
+    }
+  }
+}
