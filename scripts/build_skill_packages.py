@@ -150,7 +150,10 @@ def package_archives(skill_text: str, plugin_manifest: bytes) -> dict[str, bytes
     for path in sorted(PLUGIN_DIR.rglob("*")):
         if path.is_file() and path.name != "plugin.json":
             relative = path.relative_to(PLUGIN_DIR).as_posix()
-            plugin_files.append((relative, path.read_bytes()))
+            # SKILL.md comes from canonical text, not disk, so a CRLF checkout cannot
+            # make the archive differ from the canonical LF text.
+            content = skill_bytes if path.name == "SKILL.md" else path.read_bytes()
+            plugin_files.append((relative, content))
 
     return {
         "prompt-optimizer-agent-skill.zip": zip_entries(

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import subprocess
 import sys
@@ -78,6 +79,23 @@ class SkillPackageTests(unittest.TestCase):
             with self.subTest(case=case["id"]):
                 self.assertTrue(case["checks"])
                 self.assertIn(case["mode"], {"compact", "full", "none"})
+
+    def test_plugin_archive_ignores_crlf_checkout(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="prompt-optimizer-crlf-") as tmp:
+            plugin = Path(tmp) / "plugin"
+            skill = plugin / "skills" / "prompt-optimizer" / "SKILL.md"
+            skill.parent.mkdir(parents=True)
+            skill.write_bytes(self.skill_text.replace("\n", "\r\n").encode("utf-8"))
+            (plugin / "plugin.json").write_bytes(b"{}")
+            original = skill_builder.PLUGIN_DIR
+            skill_builder.PLUGIN_DIR = plugin
+            try:
+                archives = skill_builder.package_archives(self.skill_text, b"{}")
+            finally:
+                skill_builder.PLUGIN_DIR = original
+            with zipfile.ZipFile(io.BytesIO(archives["prompt-optimizer-openai-plugin.zip"])) as z:
+                packed = z.read("skills/prompt-optimizer/SKILL.md")
+            self.assertEqual(packed, self.skill_text.encode("utf-8"))
 
     def test_check_command_is_read_only_and_passes(self) -> None:
         result = subprocess.run(
