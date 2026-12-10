@@ -1,5 +1,7 @@
 # Remediation plan: code review of PR #2 (`81bcdf6...2b42455`)
 
+**Status (2026-12-09):** P0 is done (commit b42b8d8: `.gitattributes`, plugin SKILL.md built from canonical text, CRLF regression test). Everything else is still open. Later work added a second skill and a shared rubric, which the generator refactor in P2 should account for (extra skills, the rubric splice, and the canonical files now being build outputs).
+
 Findings come from the two-axis review (Standards, Spec). Items are ordered by priority. Each has a fix and a check that fails if the fix is wrong.
 
 ## P0 — Windows validation fails (Spec)

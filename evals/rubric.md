@@ -11,6 +11,10 @@ These cases are a bounded, repeatable review set—not proof that the skill impr
 5. For each quality dimension, score 0 (fails), 1 (partly meets), or 2 (meets). Record one short evidence note. A “skill not loaded” run tests installation/discovery, not skill behavior.
 6. Record corrections needed before the optimized prompt can be used. Do not claim reduced effort unless a real pilot or repeatable timed test supports it.
 
+## Grill cases
+
+Cases with `"skill": "prompt-optimizer-grill"` test the interactive skill, not the optimizer. Run them against the grill skill alone and judge them on their own `checks`. They are not part of the optimizer-versus-baseline comparison. A grill case that spans several turns needs the earlier turns supplied as conversation history.
+
 ## Quality dimensions
 
 - **Intent and authority:** preserves the user's objective, voice, constraints, and decision boundaries; does not silently decide unresolved material conflicts.

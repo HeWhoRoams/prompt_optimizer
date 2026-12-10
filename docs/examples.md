@@ -1,6 +1,6 @@
 # Worked examples
 
-Three common, simple inputs and the compact-mode result the skill should produce. They are the single source for `evals/examples.json`; `tests/test_skill_packages.py` checks that every optimized prompt below matches that file and passes the mechanical checks (at most three questions, each with a default; required safeguards present; no invented specifics). They do not prove a model produces them: run them through the skill and compare using `evals/rubric.md`.
+Three common, simple inputs and the compact-mode result the skill should produce. **These predate the scored output**: the current skill also returns a `Prompt score: before → after` line and puts a point gain next to each suggestion (see the rubric in `.agents/rubric/prompt-rubric.md`), which the examples below do not show. The optimized prompts remain valid illustrations. A real scored run is in [`observed-runs.md`](observed-runs.md). They are the single source for `evals/examples.json`; `tests/test_skill_packages.py` checks that every optimized prompt below matches that file and passes the mechanical checks (at most three questions, each with a default; required safeguards present; no invented specifics). They do not prove a model produces them: run them through the skill and compare using `evals/rubric.md`.
 
 ## Example 1: A thin ask with missing inputs
 

@@ -13,7 +13,7 @@
       "interface": {
         "displayName": "Prompt Optimizer",
         "shortDescription": "Turn rough prompts into copy-ready execution briefs.",
-        "longDescription": "Diagnose a draft prompt, preserve its intent, and produce a proportionate, copy-ready optimized prompt. Compact mode is available for straightforward requests; full diagnostic mode is reserved for complex or explicitly requested analysis.",
+        "longDescription": "Score a draft prompt on a fixed rubric, preserve its intent, and produce a proportionate, copy-ready optimized prompt with ranked suggestions. A second skill, prompt-optimizer-grill, interviews you round by round to raise the score until more questions stop paying off.",
         "developerName": "HeWhoRoams",
         "category": "Productivity",
         "defaultPrompt": [

@@ -4,7 +4,7 @@ A reusable prompt optimizer that turns rough prompts into reliable, copy-ready e
 
 ## What it does
 
-Given a draft prompt, the optimizer diagnoses material failure risks and produces a copy-ready optimized prompt while preserving the user's intent, voice, constraints, and decision authority. It avoids assuming tools or evidence the target model may not have.
+Given a draft prompt, a rough ask, or a bare idea, the optimizer diagnoses material failure risks, scores the prompt on a fixed rubric, and produces a copy-ready optimized prompt while preserving the user's intent, voice, constraints, and decision authority. It avoids assuming tools or evidence the target model may not have.
 
 - **Compact mode** is the default for clear, low-stakes, straightforward requests: return the optimized prompt and only material notes.
 - **Full diagnostic mode** is for complex, ambiguous, high-stakes, tool-heavy, or explicitly requested analysis. It preserves the six-section diagnostic report.
@@ -26,9 +26,11 @@ The grill skill is installed alongside the optimizer in the host skill directori
 
 The canonical skill is `.agents/skills/prompt-optimizer/SKILL.md`. This repository also contains generated copies for clients whose project-level skill directories differ:
 
-- `.claude/skills/prompt-optimizer/SKILL.md` — Claude Code.
-- `.github/skills/prompt-optimizer/SKILL.md` — GitHub Copilot and VS Code agent skills.
-- `.agents/skills/prompt-optimizer/SKILL.md` — Codex, Gemini CLI, Antigravity, and other clients that discover this common location.
+- `.claude/skills/<skill>/SKILL.md` — Claude Code.
+- `.github/skills/<skill>/SKILL.md` — GitHub Copilot and VS Code agent skills.
+- `.agents/skills/<skill>/SKILL.md` — Codex, Gemini CLI, Antigravity, and other clients that discover this common location.
+
+`<skill>` is `prompt-optimizer` or `prompt-optimizer-grill`. Install the grill skill the same way as the optimizer, for example `gh skill install HeWhoRoams/prompt_optimizer prompt-optimizer-grill --agent codex --scope user --allow-hidden-dirs`.
 
 For a user-scope install with a current GitHub CLI that includes the preview `gh skill` command, install to a chosen host. The example below targets Codex; change the `--agent` value for `claude-code`, `github-copilot`, `gemini-cli`, or `antigravity` as needed:
 
@@ -46,7 +48,7 @@ gemini skills install https://github.com/HeWhoRoams/prompt_optimizer \
   --path .agents/skills/prompt-optimizer --scope user
 ```
 
-For the workspace-scoped, in-repository experience, open this repo in a client that discovers the corresponding generated directory. The `.claude`, `.github`, and `.agents` copies are generated from the canonical skill; do not edit them directly.
+For the workspace-scoped, in-repository experience, open this repo in a client that discovers the corresponding generated directory. The `.claude`, `.github`, and `plugins/` copies are generated from the canonical skills; do not edit them directly. The `.agents` skill files are the sources, except for the block between the `rubric:start` and `rubric:end` markers, which the build overwrites from the shared rubric.
 
 ### Claude chat, desktop, and Cowork
 
@@ -58,7 +60,7 @@ Build the upload packages, then upload `dist/prompt-optimizer-gemini-app.zip` in
 
 ### ChatGPT and Codex plugins
 
-A portable OpenAI plugin package is provided in `plugins/prompt-optimizer/`, with a repo-scoped marketplace at `.agents/plugins/marketplace.json`. Open the repository in a compatible Codex/ChatGPT desktop environment and use its plugin marketplace flow to add the repo-scoped marketplace. For a local package ZIP, run the build command and use `dist/prompt-optimizer-openai-plugin.zip` where the host supports local plugin packages.
+A portable OpenAI plugin package (both skills) is provided in `plugins/prompt-optimizer/`, with a repo-scoped marketplace at `.agents/plugins/marketplace.json`. Open the repository in a compatible Codex/ChatGPT desktop environment and use its plugin marketplace flow to add the repo-scoped marketplace. For a local package ZIP, run the build command and use `dist/prompt-optimizer-openai-plugin.zip` where the host supports local plugin packages.
 
 The plugin is not submitted to the public ChatGPT/Codex plugin directory. Its availability in ChatGPT web/mobile therefore depends on a future directory publication; this repo's local marketplace does not publish it publicly.
 
@@ -82,9 +84,9 @@ python -m unittest discover -s tests -v
 
 The build updates the generated prompt, host-specific skill copies, and package ZIPs under `dist/`. `--check` verifies source synchronization, manifests, and archive structure without changing the repo. The `.github/workflows/validate-skill.yml` workflow runs the deterministic checks on pull requests and pushes.
 
-`evals/cases.jsonl` contains fourteen positive behavior cases and two negative trigger cases. `evals/rubric.md` explains how to compare the skill against the legacy prompt on the same model and settings. The cases and rubric are an evaluation harness, not reported performance results: no model-output comparison or user pilot has been claimed yet.
+`evals/cases.jsonl` contains fourteen positive behavior cases (eleven for the optimizer and three, marked `"skill": "prompt-optimizer-grill"`, for the grill) and two negative trigger cases. `evals/rubric.md` explains how to compare the skill against the legacy prompt on the same model and settings. It is a different rubric from the prompt rubric above: this one judges the skill's behavior, the other scores a prompt. The cases and rubric are an evaluation harness, not reported performance results: no model-output comparison or user pilot has been claimed yet.
 
-`docs/observed-runs.md` records what the skill actually produced for them (model alias, usage, and reviewer notes). `docs/examples.md` shows three worked examples (two thin asks, and a request that depends on material the model cannot see). They live in `evals/examples.json` and are checked by the unit tests for structure, safeguards, and drift from the docs; they are illustrations, not measured model output.
+`docs/observed-runs.md` records what the skill actually produced for them (model alias, usage, and reviewer notes). `docs/examples.md` shows three worked examples (two thin asks, and a request that depends on material the model cannot see). They live in `evals/examples.json` and are checked by the unit tests for structure, safeguards, and drift from the docs; they are illustrations, not measured model output, and they predate the scored output (they show no score line or point gains).
 
 ## Compatibility and evidence
 
@@ -92,4 +94,4 @@ See [`docs/compatibility.md`](docs/compatibility.md) for product-specific instal
 
 ## Source of truth
 
-Edit only `.agents/skills/prompt-optimizer/SKILL.md` for optimizer behavior. Then run `python scripts/build_skill_packages.py` to update `prompt_optimizer.md`, the Claude/Copilot/OpenAI package copies, and ZIP archives. Validation fails if a generated copy or package drifts.
+Edit `.agents/skills/prompt-optimizer/SKILL.md` for optimizer behavior, `.agents/skills/prompt-optimizer-grill/SKILL.md` for the grill, and `.agents/rubric/prompt-rubric.md` for the scoring rubric both use. Then run `python scripts/build_skill_packages.py` to splice the rubric into both skills and update `prompt_optimizer.md`, the Claude/Copilot/OpenAI package copies, and ZIP archives. Validation fails if a generated copy or package drifts.
