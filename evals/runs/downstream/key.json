@@ -1,0 +1,62 @@
+{
+  "r01": {
+    "condition": "baseline",
+    "source": "workout-plan__sonnet",
+    "input": "workout-plan"
+  },
+  "r02": {
+    "condition": "baseline",
+    "source": "cover-letter__sonnet",
+    "input": "cover-letter"
+  },
+  "r03": {
+    "condition": "baseline",
+    "source": "cover-letter__haiku",
+    "input": "cover-letter"
+  },
+  "r04": {
+    "condition": "baseline",
+    "source": "broken-code__sonnet",
+    "input": "broken-code"
+  },
+  "r05": {
+    "condition": "round2",
+    "source": "workout-plan__sonnet",
+    "input": "workout-plan"
+  },
+  "r06": {
+    "condition": "round2",
+    "source": "cover-letter__haiku",
+    "input": "cover-letter"
+  },
+  "r07": {
+    "condition": "round2",
+    "source": "workout-plan__haiku",
+    "input": "workout-plan"
+  },
+  "r08": {
+    "condition": "round2",
+    "source": "broken-code__haiku",
+    "input": "broken-code"
+  },
+  "r09": {
+    "condition": "round2",
+    "source": "broken-code__sonnet",
+    "input": "broken-code"
+  },
+  "r10": {
+    "condition": "round2",
+    "source": "cover-letter__sonnet",
+    "input": "cover-letter"
+  },
+  "r11": {
+    "condition": "baseline",
+    "source": "broken-code__haiku",
+    "input": "broken-code"
+  },
+  "r12": {
+    "condition": "baseline",
+    "source": "workout-plan__haiku",
+    "input": "workout-plan"
+  }
+}

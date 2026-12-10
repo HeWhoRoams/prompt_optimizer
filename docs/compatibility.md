@@ -20,7 +20,7 @@
 | Claude Code | Native project/user skill locations use `.claude/skills/`; a generated project copy is included. The GitHub CLI installer can copy the canonical skill with `--agent claude-code`. | GitHub CLI 2.102.0 placed a copy in a temporary project's `.claude/skills` directory. Claude Code discovery/model invocation and account sync are not claimed. |
 | Claude chat / desktop / Cowork | Generated adapter: upload `dist/prompt-optimizer-agent-skill.zip`, whose root contains `prompt-optimizer/SKILL.md`, through the Skills/Plugins UI. | Skills require code execution/file creation to be enabled. Personal upload, organization policy, and plan access may differ. Archive structure is checked locally; no hosted account upload was performed. |
 | Anthropic API | Developer surface: upload the same folder-root agent-skill ZIP as a custom skill and attach it through the API's skill workflow. | This is separate from Claude chat and Claude Code. API use requires the code-execution tool and currently documented beta/API eligibility. No API upload or invocation was performed. |
-| ChatGPT desktop / Codex plugins | Generated OpenAI plugin package: `plugins/prompt-optimizer/`; repo-scoped marketplace: `.agents/plugins/marketplace.json`; archive: `dist/prompt-optimizer-openai-plugin.zip`. | The plugin contains one skill and no connector, credentials, or executable code. Manifest/package structure is locally checked. The desktop marketplace UI was not exercised. |
+| ChatGPT desktop / Codex plugins | Generated OpenAI plugin package: `plugins/prompt-optimizer/`; repo-scoped marketplace: `.agents/plugins/marketplace.json`; archive: `dist/prompt-optimizer-openai-plugin.zip`. | The plugin contains two skills (the optimizer and the grill) and no connector, credentials, or executable code. Manifest/package structure is locally checked. The desktop marketplace UI was not exercised. |
 | ChatGPT web/mobile | **Not publicly distributed.** The repository package is not listed in the public plugin directory. | Public availability requires the current OpenAI plugin submission/review process. No submission or publication was made. Use another supported route or the standalone prompt until then. |
 | OpenAI API | Developer surface: upload/attach the generated skill package through the API's documented skill tooling. | API upload and runtime/tool configuration are distinct from ChatGPT product installation. No API credentials, upload, or invocation were used. |
 | Gemini Apps | Generated adapter: upload `dist/prompt-optimizer-gemini-app.zip`, with `SKILL.md` at archive root, in Gemini Apps' Skills UI. | The Gemini Apps package shape differs from Claude's folder-root ZIP. Availability is subject to Google's rollout and upload limits. Archive structure is checked locally; UI activation was not tested. |
@@ -34,7 +34,7 @@ Run `python scripts/build_skill_packages.py` to create the following determinist
 
 - `prompt-optimizer-agent-skill.zip` — one top-level `prompt-optimizer/` directory containing `SKILL.md`; for Claude Skills/Plugins UI and compatible API skill uploads.
 - `prompt-optimizer-gemini-app.zip` — `SKILL.md` at ZIP root; for Gemini Apps Skills upload.
-- `prompt-optimizer-openai-plugin.zip` — `plugin.json` and `skills/prompt-optimizer/SKILL.md`; for local/repo plugin workflows, not a published public listing.
+- `prompt-optimizer-openai-plugin.zip` — `plugin.json`, `skills/prompt-optimizer/SKILL.md` and `skills/prompt-optimizer-grill/SKILL.md`; for local/repo plugin workflows, not a published public listing.
 
 `python scripts/build_skill_packages.py --check` verifies the standalone export, generated host copies, manifest references, and each ZIP's exact contents. It does not connect to a provider or test account eligibility.
 
@@ -48,7 +48,7 @@ The following statements are intentionally separate:
 4. **Invocation:** the target assistant actually loads the skill for a relevant request and does not load it for unrelated requests.
 5. **Behavior:** the compact/full modes and safeguards pass the cases in `evals/cases.jsonl` under recorded model settings.
 
-This repository has local format/package checks, isolated GitHub CLI host-path smoke tests, and one Gemini CLI workspace discovery smoke test. It does not yet claim hosted account/UI/API installation or any model-output behavior results. The behavioral cases and rubric are ready for a small, consent-based pilot; no prompt-content collection is required.
+This repository has local format/package checks, isolated GitHub CLI host-path smoke tests, and one Gemini CLI workspace discovery smoke test. It does not yet claim hosted account/UI/API installation or any model-output behavior results. The behavioral cases and rubric are ready for a small, consent-based pilot; no prompt-content collection is required. The grill skill (`prompt-optimizer-grill`) is also copied to the Claude, Copilot, and Codex/Gemini/Antigravity skill directories and the OpenAI plugin, with the same format checks. Its installation was not separately smoke-tested on any host. The standalone Claude and Gemini upload ZIPs and `prompt_optimizer.md` contain only the optimizer.
 
 ## Official documentation
 

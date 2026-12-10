@@ -1,0 +1,80 @@
+[
+  {
+    "run": "cover-letter__sonnet",
+    "prompt_words": 280,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 2,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 82001,
+    "tool_uses": 2,
+    "note": ""
+  },
+  {
+    "run": "workout-plan__sonnet",
+    "prompt_words": 257,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 3,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 82116,
+    "tool_uses": 2,
+    "note": ""
+  },
+  {
+    "run": "broken-code__sonnet",
+    "prompt_words": 221,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 2,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 81878,
+    "tool_uses": 2,
+    "note": ""
+  },
+  {
+    "run": "cover-letter__haiku",
+    "prompt_words": 180,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 2,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 99615,
+    "tool_uses": 3,
+    "note": ""
+  },
+  {
+    "run": "workout-plan__haiku",
+    "prompt_words": 277,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 3,
+    "third_person_prompt": false,
+    "conversation_in_prompt": true,
+    "subagent_tokens": 99716,
+    "tool_uses": 3,
+    "note": ""
+  },
+  {
+    "run": "broken-code__haiku",
+    "prompt_words": 222,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 3,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 83888,
+    "tool_uses": 2,
+    "note": ""
+  }
+]

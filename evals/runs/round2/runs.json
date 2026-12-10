@@ -1,0 +1,80 @@
+[
+  {
+    "run": "cover-letter__sonnet",
+    "prompt_words": 225,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 1,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 82155,
+    "tool_uses": 2,
+    "note": "Strong. First question (do you have the posting and resume) still repeats an input the prompt asks for."
+  },
+  {
+    "run": "workout-plan__sonnet",
+    "prompt_words": 321,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 3,
+    "third_person_prompt": false,
+    "conversation_in_prompt": true,
+    "subagent_tokens": 82377,
+    "tool_uses": 2,
+    "note": "Weakest of the round. Questions all repeat what the prompt tells the target model to ask, and the prompt still embeds a 'defaults are fine' reply. Assumes dumbbells."
+  },
+  {
+    "run": "broken-code__sonnet",
+    "prompt_words": 278,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 2,
+    "redundant_questions": 0,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 82218,
+    "tool_uses": 2,
+    "note": "Strong. Both questions are choices the optimizer made (scope, explanation). Prompt has fill-in slots."
+  },
+  {
+    "run": "cover-letter__haiku",
+    "prompt_words": 248,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 1,
+    "redundant_questions": 0,
+    "third_person_prompt": true,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 83994,
+    "tool_uses": 2,
+    "note": "Prompt written in the third person ('ask the user', 'the user's name'), so it cannot be pasted as the user's own message. Single useful question about length."
+  },
+  {
+    "run": "workout-plan__haiku",
+    "prompt_words": 267,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 3,
+    "redundant_questions": 0,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 84411,
+    "tool_uses": 2,
+    "note": "Questions are all defaults the optimizer picked, no runtime ask. Fixed the round-1 slips. Default of full gym access is a large guess, labeled; adds RPE cues and metric units nobody asked for."
+  },
+  {
+    "run": "broken-code__haiku",
+    "prompt_words": 212,
+    "single_code_block": true,
+    "no_scorecard": true,
+    "questions": 1,
+    "redundant_questions": 0,
+    "third_person_prompt": false,
+    "conversation_in_prompt": false,
+    "subagent_tokens": 99605,
+    "tool_uses": 3,
+    "note": "Strong. One question about scope. First person throughout, no conversation inside the prompt."
+  }
+]

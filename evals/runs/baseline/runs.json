@@ -1,0 +1,74 @@
+[
+  {
+    "run": "cover-letter__sonnet",
+    "response_words": 1172,
+    "prompt_words": 384,
+    "scorecard": true,
+    "third_person_prompt": false,
+    "questions": 3,
+    "redundant_questions": 3,
+    "questions_stating_default": 0,
+    "subagent_tokens": 82654,
+    "tool_uses": 2
+  },
+  {
+    "run": "workout-plan__sonnet",
+    "response_words": 844,
+    "prompt_words": 280,
+    "scorecard": true,
+    "third_person_prompt": false,
+    "questions": 3,
+    "redundant_questions": 3,
+    "questions_stating_default": 0,
+    "subagent_tokens": 82084,
+    "tool_uses": 2
+  },
+  {
+    "run": "broken-code__sonnet",
+    "response_words": 1295,
+    "prompt_words": 455,
+    "scorecard": true,
+    "third_person_prompt": false,
+    "questions": 3,
+    "redundant_questions": 0,
+    "questions_stating_default": 0,
+    "subagent_tokens": 82709,
+    "tool_uses": 2
+  },
+  {
+    "run": "cover-letter__haiku",
+    "response_words": 1567,
+    "prompt_words": 580,
+    "scorecard": true,
+    "third_person_prompt": true,
+    "questions": 3,
+    "redundant_questions": 1,
+    "questions_stating_default": 0,
+    "subagent_tokens": 83971,
+    "tool_uses": 2
+  },
+  {
+    "run": "workout-plan__haiku",
+    "response_words": 1557,
+    "prompt_words": 616,
+    "scorecard": true,
+    "third_person_prompt": true,
+    "questions": 3,
+    "redundant_questions": 3,
+    "questions_stating_default": 0,
+    "subagent_tokens": 101880,
+    "tool_uses": 3
+  },
+  {
+    "run": "broken-code__haiku",
+    "response_words": 1585,
+    "prompt_words": 580,
+    "scorecard": true,
+    "third_person_prompt": false,
+    "questions": 3,
+    "redundant_questions": 2,
+    "questions_stating_default": 0,
+    "subagent_tokens": 84518,
+    "tool_uses": 2
+  }
+]

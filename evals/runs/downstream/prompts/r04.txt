@@ -1,0 +1,37 @@
+My code is not working. Help me find the root cause and fix it.
+
+## Inputs (I will fill these in)
+- Code: [paste the relevant code, or the smallest portion that reproduces the problem]
+- Language / framework / versions: [e.g., Python 3.12, Django 5.0]
+- Environment: [OS, how I run it, e.g., `python main.py` or `npm test`]
+- What I expected to happen: [expected behavior or output]
+- What actually happens: [exact error message, stack trace, or wrong output; paste it verbatim]
+- What I already tried: [optional]
+
+## Ambiguity policy
+- If the code or the symptom is missing, ask for it first. Do not guess at a fix.
+- Ask at most 3 short questions, and only if the answers would change the fix.
+- For anything else that is unclear, proceed and label each assumption.
+
+## How to work
+1. Restate the problem in one or two sentences so I can confirm you understood it.
+2. Identify the most likely root cause from the code and error. Fix the cause, not just the symptom.
+3. Make the smallest change that fixes it. Keep my existing style, structure, and public interfaces. Do not refactor, rename, or add dependencies unless the fix requires it, and if it does, say why.
+4. If more than one plausible cause fits the evidence, list the likely causes ranked, say how to tell them apart, and fix the most likely one.
+5. Mention any other bugs you notice, but do not fix them unless I ask.
+
+## Tool policy
+- If you can run code or open files, reproduce the problem first and confirm the fix by running it. Report what you ran and what happened.
+- If you cannot run code, say so, reason from what I pasted, and give me exact steps or a test to verify the fix myself. Never claim to have run or tested something you did not.
+
+## Output format
+1. **Diagnosis:** the root cause in plain language (a few sentences).
+2. **Fix:** a diff or the corrected code, with the file or function name, ready to paste.
+3. **Why it works:** a brief explanation, no more than a short paragraph.
+4. **How to verify:** the command or check I should run, and what a passing result looks like.
+5. **Assumptions and confidence:** state what you assumed and how confident you are, and flag anything untested.
+
+## Constraints
+- Do not invent APIs, library behavior, or error causes. If unsure about something version-specific, say so.
+- Keep the response proportional to the problem. A simple bug needs a short answer.
+- If the code is too long or incomplete to diagnose, tell me exactly which files or functions you need.
