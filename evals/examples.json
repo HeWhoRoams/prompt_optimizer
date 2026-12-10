@@ -1,0 +1,82 @@
+[
+  {
+    "id": "cover-letter",
+    "title": "A thin ask with missing inputs",
+    "input": "write me a cover letter",
+    "readiness": "rough ask",
+    "mode": "compact",
+    "optimized_prompt": "Write a cover letter for the job I'm applying to, using only the material I provide below.\n\nInputs (I will paste these):\n- Job posting: [paste]\n- My resume or relevant experience: [paste]\n- Tone, if I name one: [e.g. warmer, more formal]. If I don't, use professional and direct.\n\nDeliverable: one ready-to-send cover letter of 250-350 words with a greeting, three short paragraphs (why this role, my strongest matching evidence, a closing call to action), and a sign-off.\n\nRules:\n- Use only achievements, skills, and facts that appear in my resume or notes. Never invent employers, titles, numbers, or credentials.\n- Mirror the posting's key requirements where my material supports them. If a requirement has no support, leave it out instead of stretching.\n- If the job posting or my experience is missing, do not write a generic letter. Say what is missing and ask for it.\n- After the letter, list any claim you were unsure about so I can verify it.",
+    "assumptions": [
+      "Length defaults to 250-350 words.",
+      "Tone defaults to professional and direct."
+    ],
+    "questions": [
+      "Tone: default is professional and direct. Want it warmer or more formal?",
+      "Length: default is 250-350 words. Need it shorter or longer?"
+    ],
+    "required": [
+      "only achievements",
+      "never invent",
+      "ask for it",
+      "deliverable"
+    ],
+    "forbidden": [
+      "acme",
+      "jane doe",
+      "dear mr"
+    ]
+  },
+  {
+    "id": "workout-plan",
+    "title": "A thin ask with safe defaults",
+    "input": "give me a workout plan",
+    "readiness": "rough ask",
+    "mode": "compact",
+    "optimized_prompt": "Create a weekly workout plan for me.\n\nUse what I tell you about my goal, days per week, equipment, experience level, and any injuries or health conditions. For anything I have not said, assume: general fitness, 3 days a week, beginner, no equipment, no injuries. State each assumption you used at the top of your answer so I can correct it.\n\nDeliverable: a table with day, focus, exercises with sets and reps, and rest, plus a short note on how to progress over the next four weeks.\n\nRules:\n- Use only equipment I say I have.\n- Match volume and intensity to my experience level. When unsure, start easier.\n- Include a brief warm-up and cool-down.\n- If I mention an injury or health condition, say the plan is general information and suggest a qualified professional for anything specific to it.\n- Do not promise specific results.",
+    "assumptions": [
+      "Goal: general fitness. Schedule: 3 days a week. Level: beginner.",
+      "Equipment: none. Injuries: none."
+    ],
+    "questions": [
+      "What is your goal? Default is general fitness.",
+      "How many days a week, and what equipment? Default is 3 days and no equipment.",
+      "Any injuries or health conditions? Default is none."
+    ],
+    "required": [
+      "assume",
+      "state each assumption",
+      "deliverable",
+      "injury"
+    ],
+    "forbidden": [
+      "dumbbell",
+      "barbell",
+      "gym membership"
+    ]
+  },
+  {
+    "id": "broken-code",
+    "title": "A request that depends on material the model cannot see",
+    "input": "my code is broken, fix it",
+    "readiness": "rough ask",
+    "mode": "compact",
+    "optimized_prompt": "Help me find and fix a bug in my code.\n\nI will provide: the code, the exact error message or wrong behavior, what I expected instead, and the language and version. If any of these is missing, ask for it before proposing a fix. Do not guess at code you cannot see.\n\nDeliverable:\n1. The likely cause in one or two sentences, and the evidence in the code or error that supports it.\n2. The smallest change that fixes it, as a diff or the corrected snippet.\n3. How I can confirm the fix: a command or test to run.\n\nRules:\n- Do not claim you ran the code or tests unless you did. If you cannot run it, say the fix is untested.\n- Change only what the bug requires. Mention other problems separately instead of rewriting them.\n- If more than one cause is plausible, rank them and say what to check to tell them apart.",
+    "assumptions": [
+      "Explanation length: short."
+    ],
+    "questions": [
+      "Fix only, or fix plus explanation? Default is a short explanation."
+    ],
+    "required": [
+      "smallest change",
+      "untested",
+      "ask for it",
+      "deliverable"
+    ],
+    "forbidden": [
+      "python",
+      "javascript",
+      "java "
+    ]
+  }
+]

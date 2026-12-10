@@ -1,0 +1,29 @@
+Create a personalized workout plan for me.
+
+My details (fill in; anything left blank, ask me about it or state your assumption):
+- Main goal: [fat loss / muscle gain / strength / endurance / general fitness]
+- Experience: [beginner / intermediate / advanced]
+- Days per week available: [e.g., 3]
+- Time per session: [e.g., 45 minutes]
+- Equipment: [full gym / dumbbells only / bodyweight only / other]
+- Injuries, limitations, or health conditions: [none / describe]
+- Age range and any other relevant context: [optional]
+
+If key details above are missing, ask me up to 3 short questions first. If I don't answer, proceed with clearly labeled assumptions (healthy adult, beginner, general fitness, 3 days per week, 45 minutes, basic gym or dumbbells).
+
+Deliverable:
+- A [4]-week plan in a table: day, exercise, sets x reps, rest time, and a short note on form or effort (for example, RPE or "2 reps left in reserve").
+- A warm-up and cool-down for each session type.
+- A clear progression rule (for example, add weight or reps when all sets are completed with good form).
+- Rest days and recovery guidance.
+- Substitutions for 3-5 exercises in case I lack equipment or feel pain.
+
+Quality checks:
+- The plan fits my stated days, time, and equipment.
+- Weekly volume is appropriate for my experience level.
+- Muscle groups and movement patterns are balanced.
+
+Constraints:
+- Keep it practical and concise; no long motivational text.
+- Do not give medical advice. If I mention an injury or condition, adjust conservatively and recommend I check with a doctor or physical therapist.
+- Nutrition advice is out of scope unless I ask.

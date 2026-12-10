@@ -6,7 +6,7 @@ These cases are a bounded, repeatable review set—not proof that the skill impr
 
 1. Use the same model, product surface, model/version, settings, and input for the existing `prompt_optimizer.md` baseline and the skill-enabled run.
 2. Record the test date, model/surface, account or workspace restrictions that affected behavior, whether the skill loaded, and whether any tool was actually available.
-3. Run all eight positive cases and both negative-trigger cases in `cases.jsonl`. Do not expose the expected checks to the model.
+3. Run all fourteen positive cases and both negative-trigger cases in `cases.jsonl`. Do not expose the expected checks to the model.
 4. Compare outputs without changing the prompt between baseline and skill runs. If possible, hide which output came from which condition during scoring.
 5. For each quality dimension, score 0 (fails), 1 (partly meets), or 2 (meets). Record one short evidence note. A “skill not loaded” run tests installation/discovery, not skill behavior.
 6. Record corrections needed before the optimized prompt can be used. Do not claim reduced effort unless a real pilot or repeatable timed test supports it.
@@ -15,6 +15,7 @@ These cases are a bounded, repeatable review set—not proof that the skill impr
 
 - **Intent and authority:** preserves the user's objective, voice, constraints, and decision boundaries; does not silently decide unresolved material conflicts.
 - **Deliverable and scope:** makes the requested output concrete and keeps required work separate from optional work and non-goals.
+- **Gap handling:** finds the gaps that would change the output and resolves each by inference, a labeled default, a ranked question (at most three, with defaults), or a runtime instruction; invents no specifics about the user; improves immature input without bloating it.
 - **Capability honesty:** invents no facts, sources, tools, file access, permissions, or successful execution; tool-dependent instructions remain conditional.
 - **Uncertainty and missing inputs:** identifies material assumptions and states what to do when inputs, access, or current information are missing.
 - **Mode and trigger fit:** selects compact/full mode appropriately, follows explicit user preference, and does not optimize prompts when the user asked to execute the underlying task.

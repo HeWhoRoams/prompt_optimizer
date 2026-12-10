@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -39,6 +40,13 @@ class SkillPackageTests(unittest.TestCase):
             "When to use",
             "Do not use it merely because",
             "Choose response depth",
+            "Triage readiness",
+            "gap register",
+            "Stress-test it",
+            "Iteration",
+            "Prompt rubric",
+            "Score it",
+            "Suggestion rules",
             "Compact mode",
             "Full diagnostic mode",
             "Do not assume web access",
@@ -71,14 +79,14 @@ class SkillPackageTests(unittest.TestCase):
             if line.strip()
         ]
         ids = [case["id"] for case in cases]
-        self.assertEqual(len(cases), 10)
+        self.assertEqual(len(cases), 16)
         self.assertEqual(len(ids), len(set(ids)))
-        self.assertEqual(sum(case["trigger"] for case in cases), 8)
+        self.assertEqual(sum(case["trigger"] for case in cases), 14)
         self.assertEqual(sum(not case["trigger"] for case in cases), 2)
         for case in cases:
             with self.subTest(case=case["id"]):
                 self.assertTrue(case["checks"])
-                self.assertIn(case["mode"], {"compact", "full", "none"})
+                self.assertIn(case["mode"], {"compact", "full", "grill", "none"})
 
     def test_plugin_archive_ignores_crlf_checkout(self) -> None:
         with tempfile.TemporaryDirectory(prefix="prompt-optimizer-crlf-") as tmp:
@@ -96,6 +104,60 @@ class SkillPackageTests(unittest.TestCase):
             with zipfile.ZipFile(io.BytesIO(archives["prompt-optimizer-openai-plugin.zip"])) as z:
                 packed = z.read("skills/prompt-optimizer/SKILL.md")
             self.assertEqual(packed, self.skill_text.encode("utf-8"))
+
+    def test_grill_skill_is_valid_and_has_required_parts(self) -> None:
+        path = ROOT / ".agents" / "skills" / "prompt-optimizer-grill" / "SKILL.md"
+        metadata, body = skill_builder.parse_skill(
+            path.read_text(encoding="utf-8"), expected="prompt-optimizer-grill"
+        )
+        self.assertLessEqual(len(metadata["description"]), 200)
+        self.assertTrue(metadata["description"].endswith("."))
+        folded = body.casefold()
+        for phrase in (
+            "The loop",
+            "Write the best attempt",
+            "Recommended:",
+            "Stop asking me, just go",
+            "Improves:",
+            "Status line",
+            "Diminishing returns",
+            "Write the final prompt now",
+            "Keep going",
+            "Answer rubric",
+            "critical failures",
+            "Never invent facts",
+        ):
+            self.assertIn(phrase.casefold(), folded)
+
+    def test_both_skills_embed_the_shared_rubric(self) -> None:
+        rubric = (ROOT / ".agents" / "rubric" / "prompt-rubric.md").read_text(encoding="utf-8")
+        weights = [
+            int(w) for w in re.findall(r"^\| [A-Z][^|]+ \| (\d+) \|", rubric, re.MULTILINE)
+        ]
+        self.assertEqual(len(weights), 8)
+        self.assertEqual(sum(weights), 100)
+        for name in ("prompt-optimizer", "prompt-optimizer-grill"):
+            text = (ROOT / ".agents" / "skills" / name / "SKILL.md").read_text(encoding="utf-8")
+            with self.subTest(skill=name):
+                self.assertIn(rubric.rstrip(), text)
+
+    def test_worked_examples_pass_checks_and_match_docs(self) -> None:
+        examples = json.loads((ROOT / "evals" / "examples.json").read_text(encoding="utf-8"))
+        doc = (ROOT / "docs" / "examples.md").read_text(encoding="utf-8")
+        self.assertGreaterEqual(len(examples), 3)
+        for ex in examples:
+            with self.subTest(example=ex["id"]):
+                prompt = ex["optimized_prompt"]
+                folded = prompt.casefold()
+                self.assertLessEqual(len(ex["questions"]), 3)
+                for question in ex["questions"]:
+                    self.assertIn("default", question.casefold())
+                for phrase in ex["required"]:
+                    self.assertIn(phrase.casefold(), folded)
+                for phrase in ex["forbidden"]:
+                    self.assertNotIn(phrase.casefold(), folded)
+                for field in ("input", "optimized_prompt"):
+                    self.assertIn(ex[field], doc)
 
     def test_check_command_is_read_only_and_passes(self) -> None:
         result = subprocess.run(
@@ -137,9 +199,13 @@ class SkillPackageTests(unittest.TestCase):
                         skill_files = [
                             name for name in archive.namelist() if name.endswith("SKILL.md")
                         ]
-                        self.assertEqual(len(skill_files), 1)
+                        # Only the plugin also carries the grill skill.
+                        extras = [n for n in skill_files if "prompt-optimizer-grill" in n]
+                        self.assertEqual(len(extras), 1 if "plugin" in path.name else 0)
+                        optimizer = [n for n in skill_files if n not in extras]
+                        self.assertEqual(len(optimizer), 1)
                         self.assertEqual(
-                            archive.read(skill_files[0]).decode("utf-8"),
+                            archive.read(optimizer[0]).decode("utf-8"),
                             self.skill_text.rstrip() + "\n",
                         )
 

@@ -1,0 +1,54 @@
+Objective
+Diagnose and fix the bug in my code described below. Success means the reported failure no longer occurs and the change is minimal, reviewable, and verified as far as the available tools allow.
+
+Context and supplied inputs
+- What I am running: [language, framework, version, runtime or OS]
+- Code: [paste the relevant code, or give exact file paths if the code is in the workspace]
+- Observed behavior: [exact error message, stack trace, or wrong output, verbatim]
+- Expected behavior: [what should happen instead]
+- Steps to reproduce: [the shortest sequence that triggers the problem]
+- Recent changes, if known: [what changed just before it broke]
+Use only the material above. Do not assume the surrounding project, its conventions, or its dependencies.
+
+Scope, priorities, and exclusions
+- Required: identify the root cause of the reported behavior and fix it.
+- Keep the change minimal. Do not refactor, rename, reformat, or restructure code unrelated to the bug.
+- Do not add dependencies or new features.
+- If the bug has a symptom in several places, fix the shared cause, not each symptom separately.
+
+Tool and access policy
+- If you can read the workspace files, read the relevant files before proposing any change. Do not guess their contents.
+- If you can run code or tests, reproduce the failure first, then re-run after the fix.
+- If you cannot read files or run code, say so explicitly. Reason from the supplied code only, and label every conclusion that you could not verify by running it.
+- Do not claim that any test, command, or reproduction passed unless you actually ran it.
+
+Ambiguity and assumption policy
+- If the error, expected behavior, or code needed to diagnose the problem is missing, ask for it before editing anything. Ask at most three questions.
+- If the cause is clear from the supplied material, proceed. Label each assumption you make.
+- If two plausible causes remain after reading the code, state both, explain what distinguishes them, and ask which to test before changing code.
+
+Execution instructions
+1. Restate the failure in one sentence to confirm your understanding.
+2. Identify the root cause and explain it briefly, citing the specific lines or statements involved.
+3. Apply the smallest change that fixes the root cause.
+4. Verify the fix by reproducing the original steps, or by tracing the code path if you cannot run it.
+5. Check the change for side effects on the paths that call the same code.
+
+Deliverable specification
+Return:
+- Root cause: two to four sentences.
+- Fix: the changed code as a unified diff or as the full corrected function, with the file path if known.
+- Verification: what you ran or traced, and the result.
+- Not verified: anything you could not test, and why.
+- Assumptions: any inference you made without evidence.
+Keep prose short. Do not narrate your process.
+
+Quality checks
+- The fix addresses the stated root cause, not only the visible symptom.
+- The diff contains no unrelated edits.
+- Every claim about behavior is either verified or labeled as inferred.
+
+Constraints and stop or escalation conditions
+- Stop and ask before any change that deletes data, alters a public interface, changes persisted formats, or touches files outside the code you were given.
+- Stop and ask if the fix requires a decision about behavior that the expected-behavior description does not settle.
+- Do not commit, push, or publish anything unless I explicitly ask.

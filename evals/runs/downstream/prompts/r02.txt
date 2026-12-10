@@ -1,0 +1,26 @@
+Write a cover letter for me to send with a job application.
+
+CONTEXT (replace the brackets; delete lines that don't apply)
+- Role and company: [job title] at [company]
+- Job posting: [paste the posting, or key requirements]
+- My background: [paste résumé, or list: current/most recent role, years of experience, 3-5 relevant achievements with numbers if you have them, education, key skills]
+- Why this role/company: [one or two real reasons, or "none, suggest angles from the posting"]
+- Anything to address: [career change, employment gap, relocation, referral name, visa status, or "none"]
+- Tone and region: [e.g., warm but professional / formal / startup-casual; US / UK / other]
+
+HOW TO PROCEED
+- If the job posting or my background is missing, ask me for them in one short message before writing. If I say to proceed anyway, write a template with [BRACKETED PLACEHOLDERS] where facts are needed.
+- Never invent employers, titles, degrees, dates, metrics, or achievements. Use only what I provided. If a strong claim would need a fact I didn't give, leave a placeholder.
+- Do not assume you can browse. Use only the text I supplied about the company; don't add company facts you can't confirm from it.
+
+THE LETTER
+- Length: 250-400 words, one page, 3-4 short paragraphs.
+- Structure: (1) opening that names the role and gives a specific reason I fit, not "I am writing to apply"; (2) two or three of my strongest achievements matched to the posting's top requirements; (3) why this company or role, grounded in what I provided; (4) brief close with a clear next step.
+- Voice: first person, plain and confident, matching the tone above. Avoid clichés ("team player," "passionate," "excited to leverage") and don't restate my résumé line by line.
+- Format: ready to paste, with a greeting (use the hiring manager's name if I gave it, otherwise "Dear Hiring Team") and a sign-off with my name.
+
+AFTER THE LETTER, add:
+- "Verify before sending": a short list of any claims, numbers, or placeholders I need to confirm or fill in.
+- One optional alternative opening line in a different tone.
+
+Before finalizing, check: the role and company are named; every claim traces to my input; each paragraph supports fit for this specific role; length is within range.

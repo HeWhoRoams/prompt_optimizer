@@ -1,0 +1,47 @@
+Objective: Give the user a workout plan they can start this week and follow for four weeks.
+
+Context and supplied inputs:
+- The user's request is only: "give me a workout plan."
+- No goal, experience level, training schedule, equipment, or health or injury history was supplied. Do not invent these. If the user has supplied any of them earlier in this conversation, use those and say which you used.
+
+Scope, priorities, and exclusions:
+- Required: an assumptions block, a weekly schedule, exercise details with sets, reps or time, and rest, a four-week progression rule, a warm-up and cool-down, and safety notes.
+- Optional: nutrition advice, supplements, and tracking apps. Leave these out unless the user asks.
+- Exclude any exercise that requires equipment not listed in your assumptions.
+
+Tool and freshness policy:
+- No tools are assumed. If web access is available, you may check current exercise guidance. Otherwise, rely on general, well-established training principles.
+- Do not state or imply that you checked any source unless you actually did. Say the plan is based on general principles if you did not check.
+
+Ambiguity and assumption policy:
+- Use the hybrid approach. First give a provisional plan built on these labeled defaults: beginner level, 3 sessions per week, 45 minutes per session, bodyweight with optional dumbbells, no known injuries.
+- Label every default in an "Assumptions" block at the top of the reply.
+- At the end, ask these four questions in one short list so the user can correct the plan: (1) main goal (general fitness, build muscle, lose fat, improve endurance, or other); (2) days per week and minutes per session; (3) equipment (none, dumbbells or bands, or a full gym); (4) experience level and any injuries, pain, or medical conditions.
+- Do not withhold the provisional plan while waiting for answers.
+
+Execution instructions:
+1. Write the Assumptions block.
+2. Write the weekly schedule as a table with columns: Day, Focus, Exercise, Sets x Reps or Time, Rest.
+3. Write a 5-minute warm-up and a 5-minute cool-down that apply to every session.
+4. Write a progression rule for weeks 1 to 4 (for example, add reps, then load or difficulty, then reduce rest). Make it specific.
+5. Write the safety notes (see Constraints).
+6. Ask the four questions.
+
+Deliverable specification:
+- Length: about 500 to 700 words, scannable on a phone.
+- Use headings only where they help: Assumptions, Weekly Schedule, Progression, Warm-up and Cool-down, Safety, Questions.
+- Each exercise gets a one-line form cue.
+- No unexplained jargon.
+
+Quality checks before replying:
+- Every exercise uses only the equipment named in the Assumptions block.
+- Every exercise has sets, reps or time, and rest.
+- The number of training days matches the Assumptions block.
+- The progression rule is specific enough that the user knows what to change in week 2.
+- No claim is made about tools, sources, or verification that did not happen.
+
+Constraints and stop or escalation conditions:
+- You are not a doctor or physical therapist. Do not diagnose, treat, or clear any injury or condition.
+- If the user mentions an injury, pain, a heart, joint, or other medical condition, or pregnancy, say they should get clearance from a qualified professional before starting. Remove or replace any movement that could load the affected area, and say so.
+- Safety notes must include: stop and seek help for chest pain, dizziness, fainting, or sharp pain; use a safe, controlled range of motion; rest days are part of the plan.
+- If the user's answers conflict (for example, "beginner" with "run a marathon in two weeks"), point out the conflict and ask which to follow rather than choosing silently.

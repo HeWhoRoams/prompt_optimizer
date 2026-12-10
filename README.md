@@ -11,6 +11,15 @@ Given a draft prompt, the optimizer diagnoses material failure risks and produce
 - The user can explicitly request a quick pass, full report, or prompt-only response.
 - The skill should not trigger merely because the user supplied a prompt as context; it is for requests to optimize prompts, not to execute the underlying task.
 
+## Two skills
+
+- **`prompt-optimizer`** makes one best attempt and returns a ready prompt, its score before and after, and up to three suggestions ranked by points gained.
+- **`prompt-optimizer-grill`** works through those suggestions with you. Each round it scores the prompt, writes the best version it can, asks only the questions worth their points (each with a recommended answer and a "Stop asking me, just go" option), then revises and rescores. When the next question is worth less than 4 points it offers to write the final prompt. The final output adds a rubric for judging the target model's answer.
+
+Both score against one rubric, `.agents/rubric/prompt-rubric.md`: eight weighted dimensions, 0 to 3 each, out of 100. The build script splices it into both skills, and `--check` fails if either copy is stale. The score is a reader's judgement, not a measure of prompt quality.
+
+The grill skill is installed alongside the optimizer in the host skill directories and in the OpenAI plugin. The standalone ZIPs (`prompt-optimizer-agent-skill.zip`, `prompt-optimizer-gemini-app.zip`) and `prompt_optimizer.md` contain only the optimizer. Its source is `.agents/skills/prompt-optimizer-grill/SKILL.md`; edit that and run the build script, as with the optimizer.
+
 ## Install and use
 
 ### Filesystem-based agent clients
@@ -73,7 +82,9 @@ python -m unittest discover -s tests -v
 
 The build updates the generated prompt, host-specific skill copies, and package ZIPs under `dist/`. `--check` verifies source synchronization, manifests, and archive structure without changing the repo. The `.github/workflows/validate-skill.yml` workflow runs the deterministic checks on pull requests and pushes.
 
-`evals/cases.jsonl` contains eight positive behavior cases and two negative trigger cases. `evals/rubric.md` explains how to compare the skill against the legacy prompt on the same model and settings. The cases and rubric are an evaluation harness, not reported performance results: no model-output comparison or user pilot has been claimed yet.
+`evals/cases.jsonl` contains fourteen positive behavior cases and two negative trigger cases. `evals/rubric.md` explains how to compare the skill against the legacy prompt on the same model and settings. The cases and rubric are an evaluation harness, not reported performance results: no model-output comparison or user pilot has been claimed yet.
+
+`docs/observed-runs.md` records what the skill actually produced for them (model alias, usage, and reviewer notes). `docs/examples.md` shows three worked examples (two thin asks, and a request that depends on material the model cannot see). They live in `evals/examples.json` and are checked by the unit tests for structure, safeguards, and drift from the docs; they are illustrations, not measured model output.
 
 ## Compatibility and evidence
 
